@@ -8,3 +8,36 @@
 .header-actions{display:flex;align-items:center;gap:18px}.account-nav{color:#633cff;font-weight:600;text-decoration:none}.account-field{display:flex;align-items:center;gap:24px;padding:20px;border-radius:12px;background:#fafafa;color:#737373}.account-field>span{width:38%}.account-field>div{flex:1}.account-field p{line-height:1.5;margin:0 0 16px}.account-link{display:inline-flex;align-items:center;text-decoration:none}.auth-page{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:32px 24px}.auth-layout{width:100%;max-width:476px}.auth-logo{width:182px;margin:0 auto 48px}.auth-card{background:white;border-radius:12px;padding:40px}.auth-card>p{color:#737373;line-height:1.5;margin:8px 0 40px}.auth-card form{display:grid;gap:24px}.auth-card form label{font-size:12px;color:#333}.auth-card .input-wrap{margin-top:4px}.auth-card .auth-hint{color:#737373;font-size:12px;margin:0}.auth-card .auth-error{color:#e14343;font-size:14px;margin:0}.auth-submit{width:100%}.auth-card .auth-switch{text-align:center;margin:24px 0 0}.auth-switch a,.auth-back{color:#633cff;text-decoration:none}.auth-back{display:block;text-align:center;margin-top:16px;font-size:14px}@media(max-width:600px){.header-actions{gap:10px}.account-nav{font-size:13px}.auth-page{align-items:flex-start;padding:32px}.auth-logo{margin:0 0 50px}.auth-card{padding:0}.auth-card>p{margin-bottom:40px}.auth-card .auth-switch{display:flex;flex-direction:column;gap:4px}.account-field{display:block}.account-field>span{display:block;width:auto;margin-bottom:16px}}
 
 button.account-nav{background:none;border:0;padding:0;font:inherit;font-weight:600;cursor:pointer}
+/* The phone SVG includes its own skeleton; cover it so the live preview can render its own content. */
+.phone { position: relative; }
+.phone::before { content: ""; position: absolute; inset: 45px 14px 14px; background: #fff; border-radius: 0 0 40px 40px; }
+.phone .identity, .phone .profile-links { position: relative; }
+.phone .link-placeholder { flex: 0 0 44px; }
+/* Keep the phone and save action in place while the editor content scrolls. */
+@media (min-width: 1001px) and (min-height: 864px) {
+  .workspace { height: calc(100dvh - 150px); min-height: 0; }
+  .phone-panel { min-height: 0; }
+  .editor { min-height: 0; overflow: hidden; }
+  .editor-content { min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
+  .editor-footer { flex-shrink: 0; background: #fff; }
+}
+
+@media (min-width: 1001px) and (min-height: 864px) {
+  .links-heading { position: sticky; top: -40px; z-index: 2; background: #fff; padding: 40px 0 1px; margin-top: -40px; }
+  .editor-content { scrollbar-width: thin; scrollbar-color: #d6cff2 transparent; }
+  .editor-content::-webkit-scrollbar { width: 8px; }
+  .editor-content::-webkit-scrollbar-track { background: transparent; }
+  .editor-content::-webkit-scrollbar-thumb { background: #d6cff2; border: 2px solid #fff; border-radius: 8px; }
+  .editor-content::-webkit-scrollbar-thumb:hover { background: #b4a3eb; }
+}
+/* Scroll only the buttons inside the phone; keep the profile details in place. */
+.phone .profile-links { max-height: 300px; overflow-y: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #d6cff2 transparent; }
+.phone .profile-link { flex: 0 0 44px; }
+.phone .profile-links::-webkit-scrollbar { width: 5px; }
+.phone .profile-links::-webkit-scrollbar-thumb { background: #d6cff2; border-radius: 8px; }
+.profile-link-light img { filter: none; }
+.profile-link-light img.arrow { filter: brightness(0) saturate(100%) opacity(.75); }
+.phone .profile-links { scrollbar-width: none; }
+.phone .profile-links::-webkit-scrollbar { display: none; }
+.session-message { min-height: 100vh; display: grid; place-items: center; padding: 24px; color: #737373; }
+.toast { white-space: normal; text-align: left; }
