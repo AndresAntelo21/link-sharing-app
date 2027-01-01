@@ -1,0 +1,8 @@
+.next
+node_modules
+*.tsbuildinfo
+.env*
+
+.devlinks-data/
+
+*.log
